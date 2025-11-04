@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Transaction History - Karnataka Bank Pvt Ltd</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to right, #6C1D45, #922B71);
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navbar */
+        .navbar-custom {
+            background-color: #6C1D45;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+        }
+
+        .navbar-custom .navbar-brand {
+            font-weight: bold;
+            color: #FFD700 !important;
+            font-size: 1.4rem;
+            margin: 0 auto;
+        }
+
+        .navbar-custom .nav-link {
+            color: #ffffff !important;
+            font-weight: 500;
+            margin: 0 10px;
+        }
+
+        .navbar-custom .nav-link:hover {
+            color: #FFD700 !important;
+        }
+
+        /* Page Container */
+        .container {
+            max-width: 1000px;
+            margin-top: 120px;
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        h2 {
+            color: #FFD700;
+            margin-bottom: 20px;
+        }
+
+        /* Table Styling */
+        .table-custom {
+            background-color: rgba(255, 255, 255, 0.08);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+            overflow-x: auto;
+        }
+
+        .table-striped tbody tr:nth-of-type(odd) {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .table-striped td, .table-striped th {
+            color: #ffffff;
+            padding: 15px;
+            border-bottom: 1px solid #FFD700;
+        }
+
+        .table-striped th {
+            background-color: rgba(255, 215, 0, 0.2);
+            color: #FFD700;
+        }
+
+        .text-success {
+            color: #00e676 !important;
+        }
+
+        .text-danger {
+            color: #ff5252 !important;
+        }
+
+        .custom-link {
+            color: #FFD700;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .custom-link:hover {
+            color: #fff2b3;
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #6C1D45;
+            color: white;
+            padding: 15px 0;
+            font-size: 14px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        .footer a {
+            color: #FFD700;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .footer a:hover {
+            color: #fff2b3;
+        }
+    </style>
+</head>
+
+<body>
+<nav class="navbar navbar-expand-lg navbar-custom">
+    <a class="navbar-brand" href="#">Karnataka Bank Pvt Ltd</a>
+    <ul class="navbar-nav ml-auto d-flex flex-row">
+        <li class="nav-item"><a class="nav-link" href="/dashboard">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" href="/transactions">Transactions</a></li>
+        <li class="nav-item"><a class="nav-link" href="/logout">Logout</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+    <h2 class="text-center">Transaction History</h2>
+    <div class="table-responsive table-custom">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="transaction : ${transactions}">
+                    <td th:text="${transaction.id}"></td>
+                    <td th:text="${transaction.type}"></td>
+                    <td th:classappend="${transaction.type.contains('Transfer In') || transaction.type == 'Deposit'} ? 'text-success' : 'text-danger'">
+                        <span th:text="${transaction.type.contains('Transfer In') || transaction.type == 'Deposit'} ? '+₹' + transaction.amount : '-₹' + transaction.amount"></span>
+                    </td>
+                    <td th:text="${transaction.timestamp}"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p class="text-center mt-3">
+        <a href="/dashboard" class="custom-link">← Back to Dashboard</a>
+    </p>
+</div>
+
+<footer class="footer">
+    <p>&copy; 2025 Karnataka Bank Pvt Ltd. All rights reserved. |
+       <a href="#" class="custom-link">Privacy Policy</a> |
+       <a href="#" class="custom-link">Terms of Service</a>
+    </p>
+</footer>
+
+</body>
+</html>

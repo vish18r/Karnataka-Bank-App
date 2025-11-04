@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Dashboard - Karnataka Bank Pvt Ltd</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to right, #6C1D45, #922B71);
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navbar */
+        .navbar-custom {
+            background-color: #6C1D45;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+        }
+
+        .navbar-custom .navbar-brand {
+            font-weight: bold;
+            color: #FFD700 !important;
+            font-size: 1.4rem;
+            margin: 0 auto;
+        }
+
+        .navbar-custom .nav-link {
+            color: #ffffff !important;
+            font-weight: 500;
+            margin: 0 10px;
+        }
+
+        .navbar-custom .nav-link:hover {
+            color: #FFD700 !important;
+        }
+
+        /* Dashboard Container */
+        .dashboard-container {
+            max-width: 1000px;
+            margin: 120px auto 80px auto;
+            text-align: center;
+        }
+
+        .dashboard-container h2 {
+            color: #FFD700;
+        }
+
+        .dashboard-container h3 {
+            color: #fff;
+            margin-bottom: 30px;
+        }
+
+        /* Account Details */
+        .account-details {
+            background-color: rgba(255, 255, 255, 0.08);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+            margin-bottom: 20px;
+        }
+
+        .account-details h4 {
+            color: #FFD700;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background-color: #FFD700;
+            border: none;
+            color: #6C1D45;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #ffcc33;
+            color: #000;
+        }
+
+        .btn-success {
+            background-color: #28a745;
+            border: none;
+            color: #fff;
+        }
+
+        .btn-success:hover {
+            background-color: #218838;
+        }
+
+        /* Form Container */
+        .form-container {
+            background-color: rgba(255, 255, 255, 0.08);
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+
+        .form-group label {
+            color: #fff;
+        }
+
+        .form-group input {
+            border: 1px solid #FFD700;
+            background-color: #5a0f38;
+            color: #ffffff;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #6C1D45;
+            color: white;
+            padding: 15px 0;
+            font-size: 14px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        .footer a {
+            color: #FFD700;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .footer a:hover {
+            color: #fff2b3;
+        }
+
+        .error {
+            color: #ff4c4c;
+        }
+    </style>
+</head>
+
+<body>
+<nav class="navbar navbar-expand-lg navbar-custom">
+    <a class="navbar-brand" href="#">Karnataka Bank Pvt Ltd</a>
+    <ul class="navbar-nav ml-auto d-flex flex-row">
+        <li class="nav-item"><a class="nav-link" href="/dashboard">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" href="/transactions">Transactions</a></li>
+        <li class="nav-item"><a class="nav-link" href="/logout">Logout</a></li>
+    </ul>
+</nav>
+
+<div class="container dashboard-container">
+    <h2 th:text="'Welcome, ' + ${account.username}"></h2>
+    <h3 th:text="'Current Balance: ₹' + ${account.balance}"></h3>
+
+    <div class="account-details">
+        <h4>Account Details</h4>
+        <p><strong>Account Number:</strong> <span th:text="${account.id}"></span></p>
+        <p><strong>Account Type:</strong> Savings</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <!-- Deposit -->
+        <div class="col-md-3 mb-3">
+            <button class="btn btn-block btn-primary" type="button" data-toggle="collapse" data-target="#depositForm">Deposit</button>
+            <div class="collapse mt-3" id="depositForm">
+                <form method="post" action="/deposit" class="form-container">
+                    <div class="form-group">
+                        <label>Amount:</label>
+                        <input type="number" class="form-control" name="amount" required />
+                    </div>
+                    <button type="submit" class="btn btn-block btn-success">Submit</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Withdraw -->
+        <div class="col-md-3 mb-3">
+            <button class="btn btn-block btn-primary" type="button" data-toggle="collapse" data-target="#withdrawForm">Withdraw</button>
+            <div class="collapse mt-3" id="withdrawForm">
+                <form method="post" action="/withdraw" class="form-container">
+                    <div class="form-group">
+                        <label>Amount:</label>
+                        <input type="number" class="form-control" name="amount" required />
+                    </div>
+                    <button type="submit" class="btn btn-block btn-success">Submit</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Transfer -->
+        <div class="col-md-3 mb-3">
+            <button class="btn btn-block btn-primary" type="button" data-toggle="collapse" data-target="#transferForm">Transfer Money</button>
+            <div class="collapse mt-3" id="transferForm">
+                <form method="post" action="/transfer" class="form-container">
+                    <div class="form-group">
+                        <label>Recipient Username:</label>
+                        <input type="text" class="form-control" name="toUsername" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Amount:</label>
+                        <input type="number" class="form-control" name="amount" required />
+                    </div>
+                    <button type="submit" class="btn btn-block btn-success">Submit</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <p th:if="${error != null}" th:text="${error}" class="error text-center mt-3"></p>
+</div>
+
+<footer class="footer">
+    <p>&copy; 2025 Karnataka Bank Pvt Ltd. All rights reserved. |
+       <a href="#" class="custom-link">Privacy Policy</a> |
+       <a href="#" class="custom-link">Terms of Service</a>
+    </p>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

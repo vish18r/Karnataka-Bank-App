@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Register - Karnataka Bank Pvt Ltd</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to right, #6C1D45, #922B71);
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Navbar */
+        .navbar-custom {
+            background-color: #6C1D45;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .navbar-custom .navbar-brand {
+            font-weight: bold;
+            color: #FFD700 !important;
+            font-size: 1.4rem;
+            text-align: center;
+            width: 100%;
+        }
+
+        .navbar-custom .nav-link {
+            color: #ffffff !important;
+            font-weight: 500;
+            margin: 0 10px;
+        }
+
+        .navbar-custom .nav-link:hover {
+            color: #FFD700 !important;
+        }
+
+        /* Registration Card */
+        .container {
+            max-width: 500px;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+            text-align: center;
+        }
+
+        .container h2 {
+            color: #FFD700;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            color: #fff;
+            text-align: left;
+            display: block;
+        }
+
+        .form-group input {
+            border: 1px solid #FFD700;
+            background-color: #5a0f38;
+            color: #ffffff;
+        }
+
+        .btn {
+            background-color: #FFD700;
+            border: none;
+            color: #6C1D45;
+            font-weight: bold;
+            transition: 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #ffcc33;
+            color: #000;
+        }
+
+        .custom-link {
+            color: #FFD700;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .custom-link:hover {
+            color: #fff2b3;
+            text-decoration: underline;
+        }
+
+        .footer {
+            background-color: #6C1D45;
+            color: white;
+            padding: 15px 0;
+            font-size: 14px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+
+<body>
+<nav class="navbar navbar-expand-lg navbar-custom">
+    <a class="navbar-brand" href="#">Karnataka Bank Pvt Ltd</a>
+</nav>
+
+<div class="container">
+    <h2 class="text-center">Create Your Account</h2>
+
+    <form method="post" action="/register">
+        <div class="form-group">
+            <label>Full Name:</label>
+            <input type="text" class="form-control" name="fullName" required />
+        </div>
+        <div class="form-group">
+            <label>Email:</label>
+            <input type="email" class="form-control" name="email" required />
+        </div>
+        <div class="form-group">
+            <label>Username:</label>
+            <input type="text" class="form-control" name="username" required />
+        </div>
+        <div class="form-group">
+            <label>Password:</label>
+            <input type="password" class="form-control" name="password" required />
+        </div>
+        <div class="form-group">
+            <label>Confirm Password:</label>
+            <input type="password" class="form-control" name="confirmPassword" required />
+        </div>
+
+        <button type="submit" class="btn btn-block">Register</button>
+    </form>
+
+    <p class="text-center mt-3">
+        Already have an account? <a href="/login" class="custom-link">Login here</a>
+    </p>
+
+    <div th:if="${param.error}" class="alert alert-danger mt-3 text-center">
+        Registration failed. Please try again.
+    </div>
+</div>
+
+<footer class="footer">
+    <p>&copy; 2025 Karnataka Bank Pvt Ltd. All rights reserved. |
+       <a href="#" class="custom-link">Privacy Policy</a> |
+       <a href="#" class="custom-link">Terms of Service</a>
+    </p>
+</footer>
+
+</body>
+</html>
